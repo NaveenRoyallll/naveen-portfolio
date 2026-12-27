@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-subtle: var(--text-tertiary);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent-lime);
+  --color-accent-ink: var(--accent-lime-ink);
+  --color-emerald-muted: var(--accent-emerald);
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #0b0d0e;
+  --bg-surface: #111416;
+  --bg-elevated: #171b1e;
+  --text-primary: #f4f2ec;
+  --text-secondary: #a0a49f;
+  --text-tertiary: #6e736e;
+  --border-subtle: rgba(244, 242, 236, 0.08);
+  --border-strong: rgba(244, 242, 236, 0.16);
+  --accent-lime: #b6f36a;
+  --accent-lime-ink: #0b0d0e;
+  --accent-emerald: #3a7d5c;
+  --grain-opacity: 0.035;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f4f2ec;
+  --bg-surface: #eceae2;
+  --bg-elevated: #ffffff;
+  --text-primary: #0b0d0e;
+  --text-secondary: #4e534e;
+  --text-tertiary: #757a74;
+  --border-subtle: rgba(11, 13, 14, 0.1);
+  --border-strong: rgba(11, 13, 14, 0.2);
+  --accent-lime: #4c7a1f;
+  --accent-lime-ink: #f4f2ec;
+  --accent-emerald: #265940;
+  --grain-opacity: 0.02;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--accent-lime-ink);
+  }
+
+  /* Refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  .editorial-container {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .editorial-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 280ms ease, background-color 280ms ease, transform 280ms ease;
+  }
+  .editorial-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  /* Subtle film grain overlay */
+  .noise-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    opacity: var(--grain-opacity);
+    background-image: radial-gradient(rgba(244, 242, 236, 0.8) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+  }
+
+  /* Lenis smooth scroll recommended styles */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
